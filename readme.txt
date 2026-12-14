@@ -4,7 +4,7 @@ Tags: media, attachments, bulk edit, accessibility
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.13.1
+Stable tag: 0.13.2
 License: Proprietary
 
 Extensible Media Library utilities for bulk metadata updates, usage auditing, file details, and attachment actions.
@@ -14,6 +14,9 @@ Extensible Media Library utilities for bulk metadata updates, usage auditing, fi
 MRN Media Tools extends the WordPress Media Library with an inline metadata editor; bulk title, alt text, and caption updates; attachment usage and file-detail columns; list filters; configurable columns; and grouped row actions.
 
 == Changelog ==
+
+= 0.13.2 =
+* Keep a page's media usage record when WordPress deletes one of its revisions, for example while pruning old revisions past the revision limit.
 
 = 0.13.1 =
 * Keep Bulk Media Update visible as a permanent submenu under Media.

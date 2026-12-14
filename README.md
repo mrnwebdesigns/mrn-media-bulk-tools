@@ -56,6 +56,7 @@ Run plugin-scoped QA with full static analysis:
 
 ```bash
 php tests/menu-registration-regression.php
+php tests/usage-index-revision-delete-regression.php
 MRN_QA_CODE_ANALYSIS_SCOPE=all mrn-qa run --project-root /Users/khofmeyer/Development/MRN-plugins/mrn-media-bulk-tools
 ```
 
