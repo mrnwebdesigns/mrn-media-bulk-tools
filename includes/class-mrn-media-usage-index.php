@@ -289,12 +289,16 @@ final class MRN_Media_Usage_Index {
 	/**
 	 * Remove all indexed references originating from a post.
 	 *
+	 * Revisions and autosaves are never indexed. They are skipped here because
+	 * WordPress redirects post-meta writes on a revision to its parent, so
+	 * pruning an old revision would otherwise delete the live post's usage key.
+	 *
 	 * @param int $post_id Post ID.
 	 */
 	public static function remove_post_usage($post_id) {
 		$post_id = absint($post_id);
 
-		if (!$post_id || self::DB_VERSION !== get_option(self::DB_VERSION_OPTION)) {
+		if (!$post_id || self::DB_VERSION !== get_option(self::DB_VERSION_OPTION) || wp_is_post_revision($post_id)) {
 			return;
 		}
 
